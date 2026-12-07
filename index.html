@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats nath-FPV</title>
+<meta name="description" content="Stats YouTube, Instagram et TikTok de nath-FPV, mises à jour chaque vendredi, avec le rapport de la semaine.">
+<script src="d3.min.js"></script>
+<style>
+:root{--bg:#faf9f6;--panel:#ffffff;--fg:#1f1e1b;--muted:#6b6862;--line:#e6e3dc;--ok:#1f8a4c;--bad:#c2410c;--grid:#ecebe6;--axis:#c9c6bf;
+--yt:#2a6fdb;--ig:#e0682f;--tt:#16a36a;--radius:12px;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--panel:#1f1f1c;--fg:#f1efe9;--muted:#a4a19a;--line:#33322e;--grid:#2b2a27;--axis:#4a4843;--ok:#4cc483;--bad:#f08a5d;--yt:#5b93f0;--ig:#f08a5d;--tt:#3ccf8e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
+.nf{max-width:1000px;margin:0 auto;padding:28px 18px 60px;display:flex;flex-direction:column;gap:34px}
+h1{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin:0}
+h2{font-size:1.2rem;font-weight:600;margin:0 0 4px}
+h3{font-size:1rem;font-weight:600;margin:14px 0 0}
+a{color:inherit}
+.lead{margin:8px 0 0;color:var(--muted)}.lead b{color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:4px}
+.name{display:flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.big{font-family:var(--serif);font-size:2.4rem;line-height:1.1}
+.muted{color:var(--muted);font-size:.85rem}
+.chg{font-size:.85rem}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{position:relative;min-height:260px;width:100%}
+.chart svg{display:block;overflow:visible}
+.chart text{fill:var(--muted);font-size:12px}
+.chart .domain{stroke:var(--axis)}.chart .tick line{stroke:var(--grid)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 8px;font-size:.8rem;white-space:nowrap;color:var(--fg);z-index:2}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.8rem}
+.rt1 th:nth-child(2),.rt1 td:nth-child(2),.rt1 th:nth-child(5),.rt1 td:nth-child(5),.rt2 th:nth-child(2),.rt2 td:nth-child(2),.rt2 th:nth-child(4),.rt2 td:nth-child(4){text-align:left}
+.rt1 td:nth-child(5),.rt2 td:nth-child(4){color:var(--muted);min-width:180px}
+.rapport{display:flex;flex-direction:column;gap:10px}
+.rapport p{margin:0}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.rhead h2{margin:0}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.list{margin:4px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.num{font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--muted)}
+.idea p{color:var(--muted);font-size:.85rem}
+footer{color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<main class="nf">
+<header><h1>Stats nath-FPV</h1><p class="lead"><b id="total">—</b> abonnés au total sur YouTube, Instagram et TikTok, au relevé du <span id="date">—</span>. La page se complète toute seule chaque vendredi soir, avec un nouveau relevé et le <a href="#rapport">rapport de la semaine</a>.</p></header>
+
+<div class="cards">
+<div class="card" data-p="YouTube"><div class="name"><span class="dot"></span>YouTube</div><div class="big abo">—</div><div class="muted">abonnés</div><div class="chg"><span class="evo"></span> <span class="muted evotxt"></span></div><div class="muted"><span class="vues"></span> <span class="vuestxt"></span></div></div>
+<div class="card" data-p="Instagram"><div class="name"><span class="dot"></span>Instagram</div><div class="big abo">—</div><div class="muted">abonnés</div><div class="chg"><span class="evo"></span> <span class="muted evotxt"></span></div><div class="muted"><span class="vues"></span> <span class="vuestxt"></span></div></div>
+<div class="card" data-p="TikTok"><div class="name"><span class="dot"></span>TikTok</div><div class="big abo">—</div><div class="muted">abonnés</div><div class="chg"><span class="evo"></span> <span class="muted evotxt"></span></div><div class="muted"><span class="vues"></span> <span class="vuestxt"></span></div></div>
+</div>
+
+<section><h2>Vues par semaine</h2><p class="muted">Chaque barre couvre une semaine, du samedi au vendredi. <span id="ttnote">TikTok apparaîtra à partir du prochain relevé : ses vues de la semaine se calculent par différence entre deux relevés.</span></p>
+<div class="legend"><span><i class="dot" data-p="YouTube"></i>YouTube</span><span><i class="dot" data-p="Instagram"></i>Instagram</span><span><i class="dot" data-p="TikTok"></i>TikTok</span></div>
+<div class="chart" id="barres"></div></section>
+
+<section><h2>Abonnés au fil des semaines</h2><p class="muted">Les points YouTube avant le 05/12/2026 sont reconstitués à partir des abonnés gagnés et perdus dans YouTube Analytics. Instagram et TikTok commencent au 05/12/2026.</p>
+<div class="legend"><span><i class="dot" data-p="YouTube"></i>YouTube</span><span><i class="dot" data-p="Instagram"></i>Instagram</span><span><i class="dot" data-p="TikTok"></i>TikTok</span></div>
+<div class="chart" id="courbes"></div></section>
+
+<section><h2>Détail de la dernière semaine</h2><p class="muted">Semaine du <span id="sem">—</span></p>
+<div class="tablewrap"><table><thead><tr><th>Réseau</th><th>Vues</th><th>Likes</th><th>Commentaires</th><th>Partages</th></tr></thead><tbody id="tableau"></tbody></table></div></section>
+
+<section id="rapport" class="rapport">
+<div class="rhead"><h2>Rapport de la semaine</h2><select id="choix" aria-label="Choisir un rapport"></select></div>
+<p class="muted">Ce qui a marché, les tendances FPV et des idées de vidéos, ajoutés chaque vendredi soir. Semaine du <span id="rsem">—</span>.</p>
+<h3>Ce qui a marché</h3>
+<p id="bilan"></p>
+<div class="tablewrap"><table class="rt1"><thead><tr><th>Vidéo</th><th>Réseau</th><th>Vues</th><th>Likes</th><th>Remarque</th></tr></thead><tbody id="videos"></tbody></table></div>
+<ul class="list" id="retenir"></ul>
+<h3>Tendances FPV du moment</h3>
+<p id="tintro"></p>
+<div class="tablewrap"><table class="rt2"><thead><tr><th>Format</th><th>Exemple</th><th>Vues</th><th>Pourquoi ça marche</th></tr></thead><tbody id="tendances"></tbody></table></div>
+<p class="muted" id="tnote"></p>
+<h3>Idées pour la semaine prochaine</h3>
+<p id="objectif"></p>
+<div class="ideas" id="idees"></div>
+<p class="muted" id="rappel"></p>
+</section>
+
+<footer>Données : YouTube Analytics, Instagram et TikTok via vidIQ. Mise à jour automatique chaque vendredi soir. <span id="maj"></span></footer>
+</main>
+
+<script>
+const NF=new Intl.NumberFormat('fr-FR');
+const PLATS=['YouTube','Instagram','TikTok'];
+const COL={YouTube:'var(--yt)',Instagram:'var(--ig)',TikTok:'var(--tt)'};
+const fmtD=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const fmtFull=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const $=id=>document.getElementById(id);
+const safe=u=>typeof u==='string'&&/^https?:\/\//.test(u);
+document.querySelectorAll('[data-p]').forEach(el=>{const dot=el.classList.contains('dot')?el:el.querySelector('.dot');if(dot)dot.style.background=COL[el.dataset.p]});
+
+let H=[],A=[],R=[],SEL=null;
+
+function resume(){return PLATS.map(p=>{const h=H.filter(r=>r.plateforme===p&&r.abonnes!=null).sort((a,b)=>a.date<b.date?-1:1);const last=h[h.length-1],prev=h[h.length-2];const a=A.filter(r=>r.plateforme===p&&r.vues!=null).sort((x,y)=>x.semaine<y.semaine?-1:1);const w=a[a.length-1];return{p,abonnes:last?+last.abonnes:null,date:last?last.date:null,evo:last&&prev?last.abonnes-prev.abonnes:null,prevDate:prev?prev.date:null,vues:w?+w.vues:null,semaine:w?w.semaine:null}})}
+
+function drawTop(){
+  const rs=resume();
+  $('total').textContent=NF.format(rs.reduce((s,r)=>s+(r.abonnes||0),0));
+  const yt=rs.find(r=>r.p==='YouTube');$('date').textContent=yt&&yt.date?fmtFull(yt.date):'—';
+  document.querySelectorAll('.card').forEach(c=>{const r=rs.find(x=>x.p===c.dataset.p);if(!r)return;
+    c.querySelector('.abo').textContent=r.abonnes!=null?NF.format(r.abonnes):'—';
+    const e=c.querySelector('.evo');if(r.evo==null){e.textContent=''}else{e.textContent=(r.evo>0?'+':'')+NF.format(r.evo);e.style.color=r.evo>0?'var(--ok)':r.evo<0?'var(--bad)':'var(--muted)'}
+    c.querySelector('.evotxt').textContent=r.evo==null?'Premier relevé':'depuis le '+fmtD(r.prevDate);
+    c.querySelector('.vues').textContent=r.vues!=null?NF.format(r.vues):'';
+    c.querySelector('.vuestxt').textContent=r.vues==null?'Vues de la semaine : dès le prochain relevé':'vues sur la semaine au '+fmtD(r.semaine)});
+  $('ttnote').hidden=A.some(r=>r.plateforme==='TikTok'&&r.vues!=null);
+  const ws=A.map(r=>r.semaine).filter(Boolean).sort();const last=ws[ws.length-1];
+  $('sem').textContent=last?fmtD(addDays(last,-6))+' au '+fmtD(last):'—';
+  const tb=$('tableau');tb.replaceChildren();
+  A.filter(r=>r.semaine===last).sort((a,b)=>PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)).forEach(r=>{const tr=document.createElement('tr');[r.plateforme,r.vues,r.likes,r.commentaires,r.partages].forEach((v,i)=>{const td=document.createElement('td');td.textContent=i===0?v:(v==null?'—':NF.format(+v));tr.appendChild(td)});tb.appendChild(tr)});
+}
+
+function tipOn(el){return d3.select(el).append('div').attr('class','tip').style('display','none')}
+function showTip(tip,el,ev,W,txt){const p=d3.pointer(ev,el);tip.style('display',null).style('left',Math.max(0,Math.min(p[0]+12,W-200))+'px').style('top',Math.max(0,p[1]-34)+'px').text(txt)}
+
+function drawBars(){
+  const el=$('barres');el.replaceChildren();
+  const rows=A.filter(r=>r.vues!=null).map(r=>({...r,vues:+r.vues}));if(!rows.length){el.textContent='Pas encore de vues enregistrées.';return}
+  const weeks=[...new Set(rows.map(r=>r.semaine))].sort();const plats=PLATS.filter(p=>rows.some(r=>r.plateforme===p));
+  const W=el.clientWidth||600,Hh=260,m={t:20,r:8,b:28,l:44};
+  const x=d3.scaleBand().domain(weeks).range([m.l,W-m.r]).padding(0.25);
+  const xi=d3.scaleBand().domain(plats).range([0,x.bandwidth()]).padding(0.12);
+  const y=d3.scaleLinear().domain([0,d3.max(rows,r=>r.vues)||1]).nice().range([Hh-m.b,m.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',Hh).attr('role','img').attr('aria-label','Vues par semaine et par réseau');
+  svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r)).tickFormat(v=>NF.format(v))).call(g=>g.select('.domain').remove());
+  svg.append('g').attr('transform','translate(0,'+(Hh-m.b)+')').call(d3.axisBottom(x).tickFormat(w=>'au '+fmtD(w)).tickSizeOuter(0));
+  const tip=tipOn(el);const bw=Math.min(xi.bandwidth(),32);const bx=r=>x(r.semaine)+xi(r.plateforme)+(xi.bandwidth()-bw)/2;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',bx).attr('y',r=>y(Math.max(0,r.vues))).attr('width',bw).attr('height',r=>Math.max(1,Math.abs(y(r.vues)-y(0)))).attr('rx',2).style('fill',r=>COL[r.plateforme])
+    .on('mousemove',(ev,r)=>showTip(tip,el,ev,W,r.plateforme+' : '+NF.format(r.vues)+' vues (semaine au '+fmtD(r.semaine)+')')).on('mouseleave',()=>tip.style('display','none'));
+  if(bw>=16)svg.append('g').selectAll('text').data(rows).join('text').attr('x',r=>bx(r)+bw/2).attr('y',r=>y(Math.max(0,r.vues))-4).attr('text-anchor','middle').text(r=>NF.format(r.vues));
+}
+
+function drawLines(){
+  const el=$('courbes');el.replaceChildren();
+  const rows=H.filter(r=>r.abonnes!=null&&r.date).map(r=>({...r,abonnes:+r.abonnes,t:new Date(r.date+'T00:00:00Z')}));if(!rows.length){el.textContent='Pas encore de relevé.';return}
+  const plats=PLATS.filter(p=>rows.some(r=>r.plateforme===p));
+  const W=el.clientWidth||600,Hh=260,m={t:20,r:44,b:28,l:44};
+  let xd=d3.extent(rows,r=>r.t);if(+xd[0]===+xd[1])xd=[d3.utcDay.offset(xd[0],-3),d3.utcDay.offset(xd[1],3)];
+  const x=d3.scaleUtc().domain(xd).range([m.l,W-m.r]);
+  const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>r.abonnes)||1)*1.1]).nice().range([Hh-m.b,m.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',Hh).attr('role','img').attr('aria-label','Abonnés de chaque réseau, relevé par relevé');
+  svg.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r)).tickFormat(v=>NF.format(v))).call(g=>g.select('.domain').remove());
+  svg.append('g').attr('transform','translate(0,'+(Hh-m.b)+')').call(d3.axisBottom(x).ticks(Math.max(2,Math.floor(W/110))).tickFormat(d3.utcFormat('%d/%m')).tickSizeOuter(0));
+  const tip=tipOn(el);
+  plats.forEach(p=>{const s=rows.filter(r=>r.plateforme===p).sort((a,b)=>a.t-b.t);
+    svg.append('path').datum(s).attr('fill','none').attr('stroke-width',2).style('stroke',COL[p]).attr('d',d3.line().x(r=>x(r.t)).y(r=>y(r.abonnes)));
+    svg.append('g').selectAll('circle').data(s).join('circle').attr('cx',r=>x(r.t)).attr('cy',r=>y(r.abonnes)).attr('r',4).style('fill',COL[p])
+      .on('mousemove',(ev,r)=>showTip(tip,el,ev,W,p+' : '+NF.format(r.abonnes)+' abonnés le '+fmtD(r.date))).on('mouseleave',()=>tip.style('display','none'));
+    const l=s[s.length-1];svg.append('text').attr('x',x(l.t)+8).attr('y',y(l.abonnes)+4).text(NF.format(l.abonnes))});
+}
+
+const ids=()=>[...new Set(R.map(r=>r.rapport).filter(Boolean))].sort();
+const cur=()=>{const i=ids();return SEL&&i.includes(SEL)?SEL:i[i.length-1]};
+const rows=s=>R.filter(r=>r.rapport===cur()&&r.section===s).sort((a,b)=>(+a.ordre)-(+b.ordre));
+const txt=(id,s)=>{const rs=rows(s);$(id).textContent=rs.map(r=>r.texte).join(' ');$(id).hidden=!rs.length};
+const cell=(v,num)=>{const td=document.createElement('td');td.textContent=v==null||v===''?'—':(num?NF.format(+v):v);return td};
+const linkCell=(r,t)=>{const td=document.createElement('td');if(safe(r.lien)){const a=document.createElement('a');a.href=r.lien;a.target='_blank';a.rel='noopener';a.textContent=t;td.appendChild(a)}else td.textContent=t||'—';return td};
+
+function drawRapport(){
+  const sel=$('choix');const i=ids();
+  sel.replaceChildren(...i.slice().reverse().map(id=>new Option('Rapport du '+fmtFull(id),id)));sel.value=cur()||'';
+  if(!i.length){$('rapport').hidden=true;return}
+  const b=rows('bilan')[0]||rows('video')[0];$('rsem').textContent=b&&b.semaine_debut?fmtD(b.semaine_debut)+' au '+fmtD(b.semaine_fin):'—';
+  txt('bilan','bilan');txt('tintro','tendance_intro');txt('tnote','tendance_note');txt('objectif','objectif');txt('rappel','rappel');
+  const v=$('videos');v.replaceChildren();rows('video').forEach(r=>{const tr=document.createElement('tr');tr.append(linkCell(r,r.titre),cell(r.reseau),cell(r.vues,true),cell(r.likes,true),cell(r.texte));v.appendChild(tr)});
+  const t=$('tendances');t.replaceChildren();rows('tendance').forEach(r=>{const tr=document.createElement('tr');tr.append(cell(r.titre),linkCell(r,r.exemple),cell(r.vues,true),cell(r.texte));t.appendChild(tr)});
+  const ul=$('retenir');ul.replaceChildren();rows('retenir').forEach(r=>{const li=document.createElement('li');const bb=document.createElement('b');bb.textContent=r.titre||'';li.append(bb,' '+(r.texte||''));ul.appendChild(li)});
+  const id=$('idees');id.replaceChildren();rows('idee').forEach((r,k)=>{const c=document.createElement('div');c.className='card idea';const n=document.createElement('div');n.className='num';n.textContent=String(k+1);const tt=document.createElement('b');tt.textContent=r.titre||'';const p=document.createElement('p');p.textContent=r.texte||'';c.append(n,tt,p);id.appendChild(c)});
+}
+$('choix').addEventListener('change',e=>{SEL=e.target.value;drawRapport()});
+
+function drawAll(){drawTop();drawBars();drawLines();drawRapport()}
+const get=f=>fetch('data/'+f+'?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+Promise.all([get('historique.json'),get('activite.json'),get('rapports.json')]).then(([h,a,r])=>{H=h.rows||[];A=a.rows||[];R=r.rows||[];drawAll();
+  const last=[...H.map(x=>x.date)].sort().pop();$('maj').textContent=last?'Dernier relevé : '+fmtFull(last)+'.':''}).catch(()=>{document.querySelector('.lead').textContent='Les données n’ont pas pu être chargées. Réessaie dans un instant.'});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(H.length){drawBars();drawLines()}},150)});
+</script>
+</body>
+</html>

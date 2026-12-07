@@ -1,0 +1,73 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-07",
+   "plateforme": "YouTube",
+   "abonnes": 256,
+   "vues_totales": null,
+   "likes_totaux": null,
+   "publications": null,
+   "origine": "reconstitué (YouTube Analytics)"
+  },
+  {
+   "date": "2026-11-14",
+   "plateforme": "YouTube",
+   "abonnes": 257,
+   "vues_totales": null,
+   "likes_totaux": null,
+   "publications": null,
+   "origine": "reconstitué (YouTube Analytics)"
+  },
+  {
+   "date": "2026-11-21",
+   "plateforme": "YouTube",
+   "abonnes": 257,
+   "vues_totales": null,
+   "likes_totaux": null,
+   "publications": null,
+   "origine": "reconstitué (YouTube Analytics)"
+  },
+  {
+   "date": "2026-11-28",
+   "plateforme": "YouTube",
+   "abonnes": 258,
+   "vues_totales": null,
+   "likes_totaux": null,
+   "publications": null,
+   "origine": "reconstitué (YouTube Analytics)"
+  },
+  {
+   "date": "2026-12-05",
+   "plateforme": "Instagram",
+   "abonnes": 62,
+   "vues_totales": null,
+   "likes_totaux": null,
+   "publications": 17,
+   "origine": "relevé"
+  },
+  {
+   "date": "2026-12-05",
+   "plateforme": "TikTok",
+   "abonnes": 145,
+   "vues_totales": 18294,
+   "likes_totaux": 613,
+   "publications": 18,
+   "origine": "relevé"
+  },
+  {
+   "date": "2026-12-05",
+   "plateforme": "YouTube",
+   "abonnes": 258,
+   "vues_totales": 21032,
+   "likes_totaux": null,
+   "publications": 23,
+   "origine": "relevé"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "vidIQ : vidiq_user_channels (YouTube), vidiq_instagram_my_account_analytics (Instagram), vidiq_tiktok_profile + vidiq_tiktok_my_post_analytics (TikTok). Lignes YouTube avant le 05/12/2026 reconstituées à partir des abonnés gagnés/perdus dans YouTube Analytics."
+  }
+ ]
+}

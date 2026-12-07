@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "semaine": "2026-11-13",
+   "plateforme": "YouTube",
+   "vues": 66,
+   "likes": 6,
+   "commentaires": 0,
+   "partages": 1
+  },
+  {
+   "semaine": "2026-11-13",
+   "plateforme": "Instagram",
+   "vues": 62,
+   "likes": 7,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-11-20",
+   "plateforme": "YouTube",
+   "vues": 16,
+   "likes": -1,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-11-20",
+   "plateforme": "Instagram",
+   "vues": 23,
+   "likes": 0,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-11-27",
+   "plateforme": "YouTube",
+   "vues": 1135,
+   "likes": 13,
+   "commentaires": 2,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-11-27",
+   "plateforme": "Instagram",
+   "vues": 221,
+   "likes": 14,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-12-04",
+   "plateforme": "YouTube",
+   "vues": 29,
+   "likes": 0,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-12-04",
+   "plateforme": "Instagram",
+   "vues": 5,
+   "likes": 0,
+   "commentaires": 0,
+   "partages": 0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "vidIQ : vidiq_channel_analytics par jour (YouTube, semaines du samedi au vendredi), vidiq_instagram_my_account_analytics par semaine (Instagram). TikTok : calculé à partir de la 2e semaine, par différence des vues totales."
+  }
+ ]
+}
