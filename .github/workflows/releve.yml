@@ -1,0 +1,42 @@
+name: Relevé YouTube et Instagram
+
+# Chaque vendredi à 19 h 30 UTC (20 h 30 à Paris en hiver, 21 h 30 en été),
+# avant la tâche Claude qui ajoute TikTok et le rapport.
+# Bouton « Run workflow » dans l'onglet Actions pour le lancer à la main.
+on:
+  schedule:
+    - cron: "30 19 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relevé
+        id: releve
+        continue-on-error: true
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_REPO: ${{ github.repository }}
+        run: python tools/fetch_stats.py
+      - name: Enregistrer
+        run: |
+          git config user.name "releve-auto"
+          git config user.email "releve-auto@users.noreply.github.com"
+          git add data tools/raw_youtube.json tools/raw_instagram.json
+          git diff --cached --quiet || git commit -m "Relevé YouTube et Instagram du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          git push
+      - name: Signaler une erreur
+        if: steps.releve.outcome == 'failure'
+        run: |
+          cat data/status.json
+          exit 1

@@ -1,10 +1,15 @@
 """Construit data/videos.json : toutes les vidéos de nath-FPV sur YouTube, Instagram et TikTok,
 avec un champ `groupe` qui rapproche la même vidéo publiée sur plusieurs réseaux.
-Entrée : tools/videos_raw.json  {"youtube":[...], "instagram":[...], "tiktok":[...]} (réponses vidIQ)."""
+Entrées : tools/raw_youtube.json (YouTube Data API), tools/raw_instagram.json (API Instagram), tools/raw_tiktok.json (vidIQ)."""
 import json, re, unicodedata, difflib, datetime, sys, os
 
 here = os.path.dirname(os.path.abspath(__file__))
-raw = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'videos_raw.json')))
+# une liste par réseau : tools/raw_youtube.json, raw_instagram.json, raw_tiktok.json
+raw = {}
+for k in ('youtube', 'instagram', 'tiktok'):
+    p = os.path.join(here, f'raw_{k}.json')
+    raw[k] = json.load(open(p)) if os.path.exists(p) else []
+raw['releve'] = datetime.date.today().isoformat()
 
 
 def clean(t):
