@@ -2,6 +2,14 @@
  "rows": [
   {
    "semaine": "2026-11-13",
+   "plateforme": "Instagram",
+   "vues": 62,
+   "likes": 7,
+   "commentaires": 0,
+   "partages": 0
+  },
+  {
+   "semaine": "2026-11-13",
    "plateforme": "YouTube",
    "vues": 66,
    "likes": 6,
@@ -9,10 +17,10 @@
    "partages": 1
   },
   {
-   "semaine": "2026-11-13",
+   "semaine": "2026-11-20",
    "plateforme": "Instagram",
-   "vues": 62,
-   "likes": 7,
+   "vues": 23,
+   "likes": 0,
    "commentaires": 0,
    "partages": 0
   },
@@ -25,10 +33,10 @@
    "partages": 0
   },
   {
-   "semaine": "2026-11-20",
+   "semaine": "2026-11-27",
    "plateforme": "Instagram",
-   "vues": 23,
-   "likes": 0,
+   "vues": 221,
+   "likes": 14,
    "commentaires": 0,
    "partages": 0
   },
@@ -41,10 +49,10 @@
    "partages": 0
   },
   {
-   "semaine": "2026-11-27",
+   "semaine": "2026-12-04",
    "plateforme": "Instagram",
-   "vues": 221,
-   "likes": 14,
+   "vues": 5,
+   "likes": 0,
    "commentaires": 0,
    "partages": 0
   },
@@ -57,12 +65,12 @@
    "partages": 0
   },
   {
-   "semaine": "2026-12-04",
-   "plateforme": "Instagram",
-   "vues": 5,
-   "likes": 0,
-   "commentaires": 0,
-   "partages": 0
+   "semaine": "2026-12-12",
+   "plateforme": "YouTube",
+   "vues": 9,
+   "likes": null,
+   "commentaires": null,
+   "partages": null
   }
  ],
  "meta": [
